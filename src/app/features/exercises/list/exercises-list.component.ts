@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ExerciseService } from '../../../core/services/exercise.service';
@@ -8,7 +8,7 @@ import { Exercise } from '../../../core/models/exercise.model';
 @Component({
   selector: 'app-exercises-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './exercises-list.component.html',
   styleUrls: ['./exercises-list.component.scss']
 })
