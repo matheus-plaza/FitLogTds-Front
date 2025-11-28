@@ -1,0 +1,97 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>{{ isEditing ? 'Editar' : 'Registrar' }} Treino</h1>
+  </header>
+
+  <div class="form-card">
+    <form [formGroup]="sessionForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data *</label>
+          <input type="date" formControlName="sessionDate">
+        </div>
+
+        <div class="form-group">
+          <label>Duração (minutos) *</label>
+          <input type="number" formControlName="durationInMinutes">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Rotina (opcional)</label>
+        <select formControlName="workoutRoutineId">
+          <option [value]="null">Selecione uma rotina</option>
+          <option [value]="routine.id" *ngFor="let routine of routines">{{ routine.name }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Observações</label>
+        <textarea formControlName="notes" placeholder="Notas sobre o treino"></textarea>
+      </div>
+
+      <div class="exercises-section">
+        <div class="section-header">
+          <h3>Exercícios Realizados</h3>
+          <button type="button" class="btn-add" (click)="addExercise()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Adicionar Exercício
+          </button>
+        </div>
+
+        <div formArrayName="loggedExercises" class="exercises-list">
+          <div class="exercise-block" *ngFor="let exercise of loggedExercises.controls; let i = index" [formGroupName]="i">
+            <div class="exercise-header">
+              <select formControlName="exerciseId" class="exercise-select">
+                <option [value]="null">Selecione o exercício</option>
+                <option [value]="ex.id" *ngFor="let ex of allExercises">{{ ex.name }}</option>
+              </select>
+              <button type="button" class="btn-remove" (click)="removeExercise(i)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 6H5H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div formArrayName="sets" class="sets-list">
+              <div class="set-row" *ngFor="let set of getSets(i).controls; let j = index" [formGroupName]="j">
+                <span class="set-number">Série {{ j + 1 }}</span>
+                <input type="number" formControlName="repetitions" placeholder="Reps" class="input-small">
+                <span class="x-symbol">×</span>
+                <input type="number" step="0.1" formControlName="weight" placeholder="Peso (kg)" class="input-small">
+                <input type="text" formControlName="notes" placeholder="Notas" class="input-notes">
+                <button type="button" class="btn-remove-small" (click)="removeSet(i, j)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-add-set" (click)="addSet(i)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Adicionar Série
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="loggedExercises.length === 0" class="empty-exercises">
+          Nenhum exercício adicionado. Clique em "Adicionar Exercício" para começar.
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="cancel()">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="sessionForm.invalid || loading">
+          {{ loading ? 'Salvando...' : 'Salvar Treino' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

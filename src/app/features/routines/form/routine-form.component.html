@@ -1,0 +1,52 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>{{ isEditing ? 'Editar' : 'Nova' }} Rotina</h1>
+  </header>
+
+  <div class="form-card">
+    <form [formGroup]="routineForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Nome da Rotina *</label>
+        <input type="text" formControlName="name" placeholder="Ex: Treino A - Peito e Tríceps">
+      </div>
+
+      <div class="form-group">
+        <label>Descrição</label>
+        <textarea formControlName="description" placeholder="Descreva o foco e objetivos da rotina"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Exercícios</label>
+        <div class="exercises-selector">
+          <div 
+            class="exercise-item"
+            *ngFor="let exercise of availableExercises"
+            [class.selected]="isSelected(exercise.id)"
+            (click)="toggleExercise(exercise.id)"
+          >
+            <div class="checkbox">
+              <svg *ngIf="isSelected(exercise.id)" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="exercise-info">
+              <div class="exercise-name">{{ exercise.name }}</div>
+              <div class="exercise-muscle">{{ exercise.muscleGroup }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="selected-count">
+          {{ selectedExercises.size }} exercício(s) selecionado(s)
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="cancel()">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="routineForm.invalid || loading">
+          {{ loading ? 'Salvando...' : 'Salvar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

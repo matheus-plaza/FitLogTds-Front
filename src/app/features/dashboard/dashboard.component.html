@@ -1,0 +1,79 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>Dashboard</h1>
+    <p>Acompanhe seu progresso de treinos</p>
+  </header>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+
+  <div *ngIf="!loading && dashboard" class="dashboard-content">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 9V2H18V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 20H4C2.89543 20 2 19.1046 2 18V11H22V18C22 19.1046 21.1046 20 20 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 11V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ dashboard.workoutsLast30Days }}</div>
+          <div class="stat-label">Treinos (30 dias)</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.57 14.86L22 13.43L20.57 12L17 15.57L8.43 7L12 3.43L10.57 2L9.14 3.43L7.71 2L5.57 4.14L4.14 2.71L2.71 4.14L4.14 5.57L2 7.71L3.43 9.14L2 10.57L3.43 12L7 8.43L15.57 17L12 20.57L13.43 22L14.86 20.57L16.29 22L18.43 19.86L19.86 21.29L21.29 19.86L19.86 18.43L22 16.29L20.57 14.86Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ dashboard.totalVolumeLast30Days | number:'1.0-0' }} kg</div>
+          <div class="stat-label">Volume Total</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Distribuição de Rotinas</h3>
+        <div class="routine-list" *ngIf="dashboard.routineDistribution.length > 0">
+          <div class="routine-item" *ngFor="let routine of dashboard.routineDistribution">
+            <div class="routine-name">{{ routine.routineName }}</div>
+            <div class="routine-stats">
+              <span>{{ routine.workoutCount }} treinos</span>
+              <span>{{ routine.averageDurationInMinutes | number:'1.0-0' }}min média</span>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="dashboard.routineDistribution.length === 0" class="empty-state">
+          Nenhuma rotina registrada
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Progresso de Exercícios</h3>
+        <div class="exercise-list" *ngIf="dashboard.exerciseProgress.length > 0">
+          <div class="exercise-item" *ngFor="let exercise of dashboard.exerciseProgress">
+            <div class="exercise-name">{{ exercise.exerciseName }}</div>
+            <div class="exercise-progress">
+              <div class="progress-row">
+                <span>Recorde Pessoal:</span>
+                <strong>{{ exercise.personalRecord | number:'1.1-1' }} kg</strong>
+              </div>
+              <div class="progress-row">
+                <span>Último Peso:</span>
+                <strong>{{ exercise.lastWeight | number:'1.1-1' }} kg</strong>
+              </div>
+              <div class="progress-date">{{ exercise.lastDate | date:'dd/MM/yyyy' }}</div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="dashboard.exerciseProgress.length === 0" class="empty-state">
+          Nenhum progresso registrado
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
